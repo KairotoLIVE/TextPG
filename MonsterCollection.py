@@ -24,10 +24,13 @@ class BlueSlime :
         
     def __init__(self,levelIntake:int) :
         for i in range(1,levelIntake+1) :
-            self.health += 1
-            self.health += 2
-            self.attack += 1
-            self.speed += 1
+            if i == 1 :
+                continue
+            else :
+                self.health += 1
+                self.health += 2
+                self.attack += 1
+                self.speed += 1
 
 class Goblin :
     name = "Goblin"
@@ -50,7 +53,10 @@ class Goblin :
 
     def __init__(self,levelIntake:int) :
         for i in range(1,levelIntake+1) :
-            self.health += 1
-            self.health += 1
-            self.attack += 2
-            self.speed += 1
+            if i == 1 :
+                continue
+            else :
+                self.health += 1
+                self.health += 1
+                self.attack += 2
+                self.speed += 1

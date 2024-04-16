@@ -33,12 +33,12 @@ class Knight :
     
     def __init__(self,givenName:str,bonusStats:list,levelIntake:int) -> None:
         self.name = givenName
-        self.health = bonusStats.pop(0)
-        self.defense = bonusStats.pop(0)
-        self.attack = bonusStats.pop(0)
-        self.speed = bonusStats.pop(0)
+        self.health += bonusStats.pop(0)
+        self.defense += bonusStats.pop(0)
+        self.attack += bonusStats.pop(0)
+        self.speed += bonusStats.pop(0)
         self.intelligence = bonusStats.pop(0)
-        self.level = levelIntake
+        self.level += levelIntake
 
 class Healer :
     name = ""
@@ -66,10 +66,10 @@ class Healer :
             return True
 
     def __init__(self,givenName:str,stats:list,levelIntake:int) -> None:
-        self.name = givenName
-        self.health = stats.pop(0)
-        self.defense = stats.pop(0)
-        self.attack = stats.pop(0)
-        self.speed = stats.pop(0)
-        self.intelligence = stats.pop(0)
-        self.level = levelIntake
+        self.name += givenName
+        self.health += stats.pop(0)
+        self.defense += stats.pop(0)
+        self.attack += stats.pop(0)
+        self.speed += stats.pop(0)
+        self.intelligence += stats.pop(0)
+        self.level += levelIntake
