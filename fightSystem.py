@@ -9,26 +9,34 @@ class fightSystem :
     def speedOrder(self) :
         for i in self.team+self.enemyTeam :
             self.order.append(i)
-        self.order.sort(reverse=True,key=str(type(self.team[0].speed)))
-        print(self.order)
-                
-    
-    def hitDetection(self) :
-        damage = self.player.attacking(self.monster.defense)
+            while True :
+                no_fix = 0
+                for i in range(0,len(self.order)-1):
+                    if self.order[i].speed >= self.order[i+1].speed :
+                        no_fix += 1
+                    else :
+                        self.order.insert(i+1,self.order.pop(i))
+                if no_fix == len(self.order)-1 :
+                    break
+        for i in self.order:
+            print(i.speed)
+        
+    def hitDetection(self,player,monster) :
+        damage = player.attacking(monster.defense)
         if damage > 0 :
-            self.monster.health -= damage
+            monster.health -= damage
             return damage
         else :
-            return
+            return 0
 
-    def visualization(self,command:str,what):
-        if what in self.team :
+    def visualization(self,command:str,player:object,monster):
+        if player in self.team :
             if command == "Attack" or command == "attack" :
-                visDamage = self.hitDetection()
+                visDamage = self.hitDetection(player,monster)
                 if visDamage > 0 :
-                    print(self.player.name+" hat "+self.monster.name,visDamage,"Schaden zugefügt!")
+                    print(player.name+" hat "+monster.name,visDamage,"Schaden zugefügt!")
                 else :
-                    print(self.player.name+" hat verfehlt!")
+                    print(player.name+" hat verfehlt!")
         else :
             print("Damn")
 
@@ -40,9 +48,12 @@ class fightSystem :
                 self.enemyTeam.append(i)
 
     def takeOrder(self) :
-        command = input("What do you wanna do? ")
+        for i in self.order :
+            if type(i) == CharacterCollection.Knight :
+                command = input("What do you wanna do? ")
+                self.visualization(command,i,self.enemyTeam[0])
         
     
-run = fightSystem([CharacterCollection.Knight("Sir Fred",[0,0,0,1,0],1),CharacterCollection.Knight("Sir Fred",[0,0,0,2,0],1),MonsterCollection.Goblin(10)])
-run.speedOrder()                  
-
+run = fightSystem([CharacterCollection.Knight("Sir Fred",[0,0,0,1,0],1),CharacterCollection.Knight("Sir Fred",[0,0,0,2,0],1),MonsterCollection.Goblin(10),MonsterCollection.Goblin(14),MonsterCollection.Goblin(8)])              
+run.speedOrder()
+run.takeOrder()

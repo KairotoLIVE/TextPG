@@ -12,7 +12,7 @@ class Knight :
     luck = None
     inventory = []
 
-    def attacking(self,eDefense) :
+    def attacking(self,eDefense)->int :
         if randint(1,100) <= 90 :
             return floor((self.attack * self.level) / eDefense * (randint(80,100)/100))
         else :
