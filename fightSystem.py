@@ -1,5 +1,6 @@
 import CharacterCollection
 import MonsterCollection
+import inspect
 
 class fightSystem :
     team = []
@@ -42,18 +43,18 @@ class fightSystem :
 
     def __init__(self,figures:list) :
         for i in figures :
-            if type(i) == CharacterCollection.Knight :
+            if type(i) in tuple(x[1] for x  in inspect.getmembers(CharacterCollection,inspect.isclass)) :
                 self.team.append(i)
             else :
                 self.enemyTeam.append(i)
 
     def takeOrder(self) :
         for i in self.order :
-            if type(i) == CharacterCollection.Knight :
+            if type(i) in tuple(x[1] for x  in inspect.getmembers(CharacterCollection,inspect.isclass)) :
                 command = input("What do you wanna do? ")
                 self.visualization(command,i,self.enemyTeam[0])
         
     
-run = fightSystem([CharacterCollection.Knight("Sir Fred",[0,0,0,1,0],1),CharacterCollection.Knight("Sir Fred",[0,0,0,2,0],1),MonsterCollection.Goblin(10),MonsterCollection.Goblin(14),MonsterCollection.Goblin(8)])              
+run = fightSystem([CharacterCollection.Healer("Sir Fed",[0,0,0,1,0],1),CharacterCollection.Knight("Sir Fred",[0,0,0,2,0],1),MonsterCollection.Goblin(10),MonsterCollection.Goblin(14),MonsterCollection.Goblin(8)])              
 run.speedOrder()
 run.takeOrder()
