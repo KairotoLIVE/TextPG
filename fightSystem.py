@@ -47,14 +47,15 @@ class fightSystem :
                 self.team.append(i)
             else :
                 self.enemyTeam.append(i)
+        
+        self.speedOrder()
 
-    def takeOrder(self) :
+    def getCmd(self) :
         for i in self.order :
             if type(i) in tuple(x[1] for x  in inspect.getmembers(CharacterCollection,inspect.isclass)) :
                 command = input("What do you wanna do? ")
                 self.visualization(command,i,self.enemyTeam[0])
         
     
-run = fightSystem([CharacterCollection.Healer("Sir Fed",[0,0,0,1,0],1),CharacterCollection.Knight("Sir Fred",[0,0,0,2,0],1),MonsterCollection.Goblin(10),MonsterCollection.Goblin(14),MonsterCollection.Goblin(8)])              
-run.speedOrder()
-run.takeOrder()
+run = fightSystem([CharacterCollection.Healer("Sir Fed",[0,0,0,1,0],1),CharacterCollection.Knight("Sir Fred",[0,0,0,2,0],1),MonsterCollection.Goblin(10),MonsterCollection.Goblin(14),MonsterCollection.Goblin(8)])
+run.getCmd()
