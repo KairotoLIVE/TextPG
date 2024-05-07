@@ -2,6 +2,7 @@ from random import randint
 from math import floor
 
 class BlueSlime :
+    id = 0
     name = "Blue Slime"
     level = 1
     health = 4
@@ -33,6 +34,7 @@ class BlueSlime :
                 self.speed += 1
 
 class Goblin :
+    id = 1
     name = "Goblin"
     level = 1
     health = 5
