@@ -31,14 +31,18 @@ class fightSystem :
         else :
             return 0
 
-    def visualization(self,command:str,player:object,monster:object):
-        if player in self.team :
+    def visualization(self,command:str,user:object):
+        if user in self.team :
             if command == "Attack" or command == "attack" :
-                visDamage = self.hitDetection(player,monster)
+                for x in self.enemyTeam :
+                    print(x.name)
+                print("What is your target?",end=" ")
+                target = self._getTarget(user,input())
+                visDamage = self.hitDetection(user,target)
                 if visDamage > 0 :
-                    print(player.name+" hat "+monster.name,visDamage,"Schaden zugefügt!")
+                    print(user.name+" hat "+target.name,visDamage,"Schaden zugefügt!")
                 else :
-                    print(player.name+" hat verfehlt!")
+                    print(user.name+" hat verfehlt!")
         else :
             print("Damn")
 
@@ -72,12 +76,8 @@ class fightSystem :
     def getCmd(self) :
         for i in self.order :
             if type(i) in self.playable :
-                command = input("What do you wanna do? ")
-                for x in self.enemyTeam :
-                    print(x.name)
-                print("What is your target?",end=" ")
-                target = self._getTarget(i,input())
-                self.visualization(command,i,target)
+                command = input("What do you intend to do? ")
+                self.visualization(command,i)
         
     
 run = fightSystem([CharacterCollection.Healer("Sir Fed",[0,0,0,1,0],1),CharacterCollection.Knight("Sir Fred",[0,0,0,2,0],1),MonsterCollection.Goblin(10),MonsterCollection.BlueSlime(14),MonsterCollection.Goblin(8)])
