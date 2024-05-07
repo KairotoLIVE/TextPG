@@ -20,8 +20,6 @@ class fightSystem :
                         self.order.insert(i+1,self.order.pop(i))
                 if no_fix == len(self.order)-1 :
                     break
-        for i in self.order:
-            print(i.speed)
         
     def hitDetection(self,player,monster) :
         damage = player.attacking(monster.defense)
