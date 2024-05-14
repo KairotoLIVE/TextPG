@@ -9,6 +9,7 @@ class BlueSlime :
     defense = 6
     attack = 4
     speed = 4
+    state = None
     intelligence = None
 
     def attacking(self, eDefense) :
@@ -41,6 +42,7 @@ class Goblin :
     defense = 3
     attack = 6
     speed = 4
+    state = None
     intelligence = None
 
     def attacking(self,eDefense) :
@@ -51,7 +53,7 @@ class Goblin :
 
     def stab(self, eDefense) :
         if randint(1,255) <= 80 :
-            return floor((self.attack * self.level) / eDefense * (randint(80,100)))
+            return floor((self.attack * self.level) / eDefense * (randint(95,150)))
 
     def __init__(self,levelIntake:int) :
         for i in range(1,levelIntake+1) :

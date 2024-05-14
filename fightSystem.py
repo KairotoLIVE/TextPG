@@ -50,6 +50,17 @@ class fightSystem :
                 if i.name == target_search :
                     return i
 
+    def getCmd(self) :
+        for i in self.order :
+            if i.state != "fnt":
+                if type(i) in self.playable :
+                    command = input("What do you intend to do? ")
+                    self.visualization(command,i)
+                else :
+                    pass
+            else :
+                continue
+    
     def __init__(self,figures:list) :
         for i in figures :
             if type(i) in self.playable :
@@ -68,15 +79,7 @@ class fightSystem :
                 for x in range(1,len(rename)+1) :
                         rename[x-1].name += f" {x}"
 
-        
         self.speedOrder()
-
-    def getCmd(self) :
-        for i in self.order :
-            if type(i) in self.playable :
-                command = input("What do you intend to do? ")
-                self.visualization(command,i)
-        
     
 run = fightSystem([CharacterCollection.Healer("Sir Fed",[0,0,0,1,0],1),CharacterCollection.Knight("Sir Fred",[0,0,0,2,0],1),MonsterCollection.Goblin(10),MonsterCollection.BlueSlime(14),MonsterCollection.Goblin(8)])
 run.getCmd()

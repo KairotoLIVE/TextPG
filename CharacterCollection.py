@@ -8,6 +8,7 @@ class Knight :
     defense = 10
     attack = 10
     speed = 10
+    state = None
     intelligence = 10
     luck = None
     inventory = []
@@ -47,6 +48,7 @@ class Healer :
     defense = 11
     attack = 8
     speed = 10
+    state = None
     intelligence = 10
     luck = None
     cooldown = False
@@ -62,7 +64,7 @@ class Healer :
             return floor((self.intelligence * self.level)/4 * (randint(70,90)/100))
 
     def holy_shield() :
-        if randint(1,1024) <= 24 :
+        if randint(1,1024) <= 256 :
             return True
 
     def __init__(self,givenName:str,stats:list,levelIntake:int) -> None:
